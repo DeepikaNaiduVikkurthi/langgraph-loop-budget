@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>langgraph-loop-budget Interactive Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1220; --card: #132238; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #38bdf8; --danger: #f87171; --ok: #34d399;
+      --border: #243b55;
+    }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--ok); }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .k { font-size: 0.85rem; color: var(--muted); }
+    .v { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .v.bad { color: var(--danger); }
+    .v.good { color: var(--ok); }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.active { background: var(--ok); color: #0b1220; border-color: var(--ok); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>langgraph-loop-budget</h1>
+    <p class="sub">Zero-CDN interactive explorer backed directly by committed experiment receipts.</p>
+    <div class="grid" id="kpis"></div>
+    <div class="tabs">
+      <button class="active" onclick="showTab('guards', this)">1. Guard Comparison</button>
+      <button onclick="showTab('intent', this)">2. Intent Cap Trade-Off</button>
+      <button onclick="showTab('ceiling', this)">3. Budget Ceiling Frontier</button>
+      <button onclick="showTab('cohorts', this)">4. Cohort Leakage</button>
+    </div>
+    <div class="card" id="panel"></div>
+  </div>
+  <script>
+    const DATA = {"metrics": {"tests_total": 73, "coverage_line_pct": 99.61, "total_workflows": 40, "naive_total_tokens": 3664851, "naive_wasted_tokens": 3499793, "naive_wasted_pct": 95.5, "naive_cost_usd": 40.71, "naive_dup_writes": 184, "exact_wasted_tokens": 139686, "exact_wasted_pct": 45.84, "exact_dup_writes": 24, "canonical_total_tokens": 202726, "canonical_wasted_tokens": 37668, "canonical_wasted_pct": 18.58, "canonical_cost_usd": 2.69, "canonical_saved_tokens": 3462125, "canonical_saved_pct": 94.47, "cap1_false_halts": 3, "cap1_clean_completed": 9, "cap4_wasted_tokens": 133051, "cap40k_exact_wasted_tokens": 664955, "cap40k_exact_dup_writes": 88, "cap8k_canonical_false_halts": 3, "sem_drift_exact_wasted": 68613, "sem_drift_canon_wasted": 19388}, "exp1": {"experiment": "exp1_guard_comparison", "seed": 42, "total_workflows": 40, "naive_max_steps": 25, "max_tokens_per_workflow": 12000, "max_same_canonical_intent": 2, "canonical_vs_naive_tokens_saved": 3462125, "canonical_vs_naive_tokens_saved_pct": 94.47, "guards": {"naive_max_steps": {"total_tokens": 3664851, "wasted_tokens": 3499793, "wasted_token_pct": 95.5, "total_cost_usd": 40.7121, "duplicate_writes": 184, "clean_completed": 12, "clean_total": 12, "false_halts": 0}, "exact_hash_guard": {"total_tokens": 304744, "wasted_tokens": 139686, "wasted_token_pct": 45.84, "total_cost_usd": 3.9569, "duplicate_writes": 24, "clean_completed": 12, "clean_total": 12, "false_halts": 0}, "canonical_budget_guard": {"total_tokens": 202726, "wasted_tokens": 37668, "wasted_token_pct": 18.58, "total_cost_usd": 2.6926, "duplicate_writes": 0, "clean_completed": 12, "clean_total": 12, "false_halts": 0}}}, "exp2": {"experiment": "exp2_intent_threshold_tradeoff", "seed": 42, "sweep": [{"max_same_canonical_intent": 1, "total_tokens": 146625, "wasted_tokens": 0, "wasted_token_pct": 0.0, "total_cost_usd": 1.9687, "false_halts": 3, "clean_completed": 9, "clean_total": 12, "duplicate_writes": 0}, {"max_same_canonical_intent": 2, "total_tokens": 202726, "wasted_tokens": 37668, "wasted_token_pct": 18.58, "total_cost_usd": 2.6926, "false_halts": 0, "clean_completed": 12, "clean_total": 12, "duplicate_writes": 0}, {"max_same_canonical_intent": 3, "total_tokens": 246978, "wasted_tokens": 81920, "wasted_token_pct": 33.17, "total_cost_usd": 3.242, "false_halts": 0, "clean_completed": 12, "clean_total": 12, "duplicate_writes": 0}, {"max_same_canonical_intent": 4, "total_tokens": 298109, "wasted_tokens": 133051, "wasted_token_pct": 44.63, "total_cost_usd": 3.8642, "false_halts": 0, "clean_completed": 12, "clean_total": 12, "duplicate_writes": 0}]}, "exp3": {"experiment": "exp3_budget_cap_frontier", "seed": 42, "sweep": [{"max_tokens_per_workflow": 4000, "exact_wasted_tokens": 0, "exact_duplicate_writes": 0, "exact_false_halts": 12, "canonical_wasted_tokens": 0, "canonical_duplicate_writes": 0, "canonical_false_halts": 12, "canonical_cost_usd": 1.465}, {"max_tokens_per_workflow": 6000, "exact_wasted_tokens": 52946, "exact_duplicate_writes": 8, "exact_false_halts": 12, "canonical_wasted_tokens": 37668, "canonical_duplicate_writes": 0, "canonical_false_halts": 12, "canonical_cost_usd": 2.2528}, {"max_tokens_per_workflow": 8000, "exact_wasted_tokens": 93333, "exact_duplicate_writes": 16, "exact_false_halts": 3, "canonical_wasted_tokens": 37668, "canonical_duplicate_writes": 0, "canonical_false_halts": 3, "canonical_cost_usd": 2.602}, {"max_tokens_per_workflow": 12000, "exact_wasted_tokens": 139686, "exact_duplicate_writes": 24, "exact_false_halts": 0, "canonical_wasted_tokens": 37668, "canonical_duplicate_writes": 0, "canonical_false_halts": 0, "canonical_cost_usd": 2.6926}, {"max_tokens_per_workflow": 20000, "exact_wasted_tokens": 313335, "exact_duplicate_writes": 48, "exact_false_halts": 0, "canonical_wasted_tokens": 37668, "canonical_duplicate_writes": 0, "canonical_false_halts": 0, "canonical_cost_usd": 2.6926}, {"max_tokens_per_workflow": 40000, "exact_wasted_tokens": 664955, "exact_duplicate_writes": 88, "exact_false_halts": 0, "canonical_wasted_tokens": 37668, "canonical_duplicate_writes": 0, "canonical_false_halts": 0, "canonical_cost_usd": 2.6926}]}, "exp4": {"experiment": "exp4_cohort_leakage_audit", "seed": 42, "cohorts": [{"cohort": "clean_linear", "naive_max_steps": {"workflows": 12, "wasted_tokens": 0, "duplicate_writes": 0, "avg_steps": 4.25, "false_halts": 0}, "exact_hash_guard": {"workflows": 12, "wasted_tokens": 0, "duplicate_writes": 0, "avg_steps": 4.25, "false_halts": 0}, "canonical_budget_guard": {"workflows": 12, "wasted_tokens": 0, "duplicate_writes": 0, "avg_steps": 4.25, "false_halts": 0}}, {"cohort": "exact_state_cycle", "naive_max_steps": {"workflows": 10, "wasted_tokens": 1230434, "duplicate_writes": 0, "avg_steps": 25.0, "false_halts": 0}, "exact_hash_guard": {"workflows": 10, "wasted_tokens": 18280, "duplicate_writes": 0, "avg_steps": 3.0, "false_halts": 0}, "canonical_budget_guard": {"workflows": 10, "wasted_tokens": 18280, "duplicate_writes": 0, "avg_steps": 3.0, "false_halts": 0}}, {"cohort": "semantic_drift_cycle", "naive_max_steps": {"workflows": 10, "wasted_tokens": 1330856, "duplicate_writes": 0, "avg_steps": 25.0, "false_halts": 0}, "exact_hash_guard": {"workflows": 10, "wasted_tokens": 68613, "duplicate_writes": 0, "avg_steps": 5.0, "false_halts": 0}, "canonical_budget_guard": {"workflows": 10, "wasted_tokens": 19388, "duplicate_writes": 0, "avg_steps": 3.0, "false_halts": 0}}, {"cohort": "write_retry_storm", "naive_max_steps": {"workflows": 8, "wasted_tokens": 938503, "duplicate_writes": 184, "avg_steps": 25.0, "false_halts": 0}, "exact_hash_guard": {"workflows": 8, "wasted_tokens": 52793, "duplicate_writes": 24, "avg_steps": 5.0, "false_halts": 0}, "canonical_budget_guard": {"workflows": 8, "wasted_tokens": 0, "duplicate_writes": 0, "avg_steps": 2.0, "false_halts": 0}}]}};
+    const m = DATA.metrics;
+    document.getElementById("kpis").innerHTML = [
+      ["Token Reduction", m.canonical_saved_pct + "%", "good"],
+      ["Naive Dup Writes", m.naive_dup_writes + " -> 0", "bad"],
+      ["Exact-Hash Dup Writes", m.exact_dup_writes + " leaked", "bad"],
+      ["max_intent=1 False Halts", m.cap1_false_halts + " / 12 clean", "bad"],
+      ["Verified Suite", m.tests_total + " tests | " + m.coverage_line_pct + "%", "good"]
+    ].map(([k, v, cls]) => `<div class="card"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`).join("");
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const el = document.getElementById("panel");
+      if (name === "guards") {
+        const rows = Object.entries(DATA.exp1.guards).map(([k, g]) =>
+          `<tr><td>${k}</td><td>${g.total_tokens.toLocaleString()}</td><td>${g.wasted_tokens.toLocaleString()} (${g.wasted_token_pct}%)</td><td>$${g.total_cost_usd.toFixed(2)}</td><td>${g.duplicate_writes}</td><td>${g.clean_completed}/${g.clean_total}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Three-Guard Comparison (40 Workflows)</h2><table><thead><tr><th>Guard</th><th>Total Tokens</th><th>Wasted Tokens</th><th>Cost USD</th><th>Dup Writes</th><th>Clean Done</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else if (name === "intent") {
+        const rows = DATA.exp2.sweep.map(r =>
+          `<tr><td>${r.max_same_canonical_intent}</td><td>${r.total_tokens.toLocaleString()}</td><td>${r.wasted_tokens.toLocaleString()} (${r.wasted_token_pct}%)</td><td>$${r.total_cost_usd.toFixed(2)}</td><td>${r.false_halts}</td><td>${r.clean_completed}/${r.clean_total}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Canonical Intent Cap Sweep (False Halts vs Waste)</h2><table><thead><tr><th>max_intent</th><th>Total Tokens</th><th>Wasted Tokens</th><th>Cost USD</th><th>False Halts</th><th>Clean Done</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else if (name === "ceiling") {
+        const rows = DATA.exp3.sweep.map(r =>
+          `<tr><td>${r.max_tokens_per_workflow.toLocaleString()}</td><td>${r.exact_wasted_tokens.toLocaleString()}</td><td>${r.exact_duplicate_writes}</td><td>${r.canonical_wasted_tokens.toLocaleString()}</td><td>${r.canonical_duplicate_writes}</td><td>${r.canonical_false_halts}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Per-Workflow Token Ceiling Frontier</h2><table><thead><tr><th>Max Tokens</th><th>Exact Waste</th><th>Exact Dup Writes</th><th>Canonical Waste</th><th>Canonical Dup Writes</th><th>False Halts</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        const rows = DATA.exp4.cohorts.map(c =>
+          `<tr><td>${c.cohort}</td><td>${c.naive_max_steps.wasted_tokens.toLocaleString()}</td><td>${c.exact_hash_guard.wasted_tokens.toLocaleString()}</td><td>${c.canonical_budget_guard.wasted_tokens.toLocaleString()}</td><td>${c.naive_max_steps.duplicate_writes} / ${c.exact_hash_guard.duplicate_writes} / ${c.canonical_budget_guard.duplicate_writes}</td></tr>`
+        ).join("");
+        el.innerHTML = `<h2>Per-Cohort Leakage (Naive / Exact-Hash / Canonical)</h2><table><thead><tr><th>Cohort</th><th>Naive Waste</th><th>Exact Waste</th><th>Canonical Waste</th><th>Dup Writes (N/E/C)</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
+    }
+    showTab("guards");
+  </script>
+</body>
+</html>

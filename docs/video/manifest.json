@@ -1,0 +1,17 @@
+{
+  "note": "Captured from real command stdout; replay paced by measured execution.",
+  "segments": [
+    {
+      "label": "Three-guard token spend and duplicate-write audit",
+      "command": "python3 -m langgraph_loop_budget.cli audit --compare",
+      "exit_code": 0,
+      "wall_seconds": 0.064
+    },
+    {
+      "label": "Verify machine-checked receipts directly against README.md",
+      "command": "python3 tools/check_numbers.py",
+      "exit_code": 0,
+      "wall_seconds": 0.026
+    }
+  ]
+}
