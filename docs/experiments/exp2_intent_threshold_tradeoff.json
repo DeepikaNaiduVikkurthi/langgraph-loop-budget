@@ -1,0 +1,50 @@
+{
+  "experiment": "exp2_intent_threshold_tradeoff",
+  "seed": 42,
+  "sweep": [
+    {
+      "max_same_canonical_intent": 1,
+      "total_tokens": 146625,
+      "wasted_tokens": 0,
+      "wasted_token_pct": 0.0,
+      "total_cost_usd": 1.9687,
+      "false_halts": 3,
+      "clean_completed": 9,
+      "clean_total": 12,
+      "duplicate_writes": 0
+    },
+    {
+      "max_same_canonical_intent": 2,
+      "total_tokens": 202726,
+      "wasted_tokens": 37668,
+      "wasted_token_pct": 18.58,
+      "total_cost_usd": 2.6926,
+      "false_halts": 0,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "duplicate_writes": 0
+    },
+    {
+      "max_same_canonical_intent": 3,
+      "total_tokens": 246978,
+      "wasted_tokens": 81920,
+      "wasted_token_pct": 33.17,
+      "total_cost_usd": 3.242,
+      "false_halts": 0,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "duplicate_writes": 0
+    },
+    {
+      "max_same_canonical_intent": 4,
+      "total_tokens": 298109,
+      "wasted_tokens": 133051,
+      "wasted_token_pct": 44.63,
+      "total_cost_usd": 3.8642,
+      "false_halts": 0,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "duplicate_writes": 0
+    }
+  ]
+}

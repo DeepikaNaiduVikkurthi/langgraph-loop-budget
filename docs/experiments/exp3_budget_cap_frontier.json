@@ -1,0 +1,66 @@
+{
+  "experiment": "exp3_budget_cap_frontier",
+  "seed": 42,
+  "sweep": [
+    {
+      "max_tokens_per_workflow": 4000,
+      "exact_wasted_tokens": 0,
+      "exact_duplicate_writes": 0,
+      "exact_false_halts": 12,
+      "canonical_wasted_tokens": 0,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 12,
+      "canonical_cost_usd": 1.465
+    },
+    {
+      "max_tokens_per_workflow": 6000,
+      "exact_wasted_tokens": 52946,
+      "exact_duplicate_writes": 8,
+      "exact_false_halts": 12,
+      "canonical_wasted_tokens": 37668,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 12,
+      "canonical_cost_usd": 2.2528
+    },
+    {
+      "max_tokens_per_workflow": 8000,
+      "exact_wasted_tokens": 93333,
+      "exact_duplicate_writes": 16,
+      "exact_false_halts": 3,
+      "canonical_wasted_tokens": 37668,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 3,
+      "canonical_cost_usd": 2.602
+    },
+    {
+      "max_tokens_per_workflow": 12000,
+      "exact_wasted_tokens": 139686,
+      "exact_duplicate_writes": 24,
+      "exact_false_halts": 0,
+      "canonical_wasted_tokens": 37668,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 0,
+      "canonical_cost_usd": 2.6926
+    },
+    {
+      "max_tokens_per_workflow": 20000,
+      "exact_wasted_tokens": 313335,
+      "exact_duplicate_writes": 48,
+      "exact_false_halts": 0,
+      "canonical_wasted_tokens": 37668,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 0,
+      "canonical_cost_usd": 2.6926
+    },
+    {
+      "max_tokens_per_workflow": 40000,
+      "exact_wasted_tokens": 664955,
+      "exact_duplicate_writes": 88,
+      "exact_false_halts": 0,
+      "canonical_wasted_tokens": 37668,
+      "canonical_duplicate_writes": 0,
+      "canonical_false_halts": 0,
+      "canonical_cost_usd": 2.6926
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "experiment": "exp4_cohort_leakage_audit",
+  "seed": 42,
+  "cohorts": [
+    {
+      "cohort": "clean_linear",
+      "naive_max_steps": {
+        "workflows": 12,
+        "wasted_tokens": 0,
+        "duplicate_writes": 0,
+        "avg_steps": 4.25,
+        "false_halts": 0
+      },
+      "exact_hash_guard": {
+        "workflows": 12,
+        "wasted_tokens": 0,
+        "duplicate_writes": 0,
+        "avg_steps": 4.25,
+        "false_halts": 0
+      },
+      "canonical_budget_guard": {
+        "workflows": 12,
+        "wasted_tokens": 0,
+        "duplicate_writes": 0,
+        "avg_steps": 4.25,
+        "false_halts": 0
+      }
+    },
+    {
+      "cohort": "exact_state_cycle",
+      "naive_max_steps": {
+        "workflows": 10,
+        "wasted_tokens": 1230434,
+        "duplicate_writes": 0,
+        "avg_steps": 25.0,
+        "false_halts": 0
+      },
+      "exact_hash_guard": {
+        "workflows": 10,
+        "wasted_tokens": 18280,
+        "duplicate_writes": 0,
+        "avg_steps": 3.0,
+        "false_halts": 0
+      },
+      "canonical_budget_guard": {
+        "workflows": 10,
+        "wasted_tokens": 18280,
+        "duplicate_writes": 0,
+        "avg_steps": 3.0,
+        "false_halts": 0
+      }
+    },
+    {
+      "cohort": "semantic_drift_cycle",
+      "naive_max_steps": {
+        "workflows": 10,
+        "wasted_tokens": 1330856,
+        "duplicate_writes": 0,
+        "avg_steps": 25.0,
+        "false_halts": 0
+      },
+      "exact_hash_guard": {
+        "workflows": 10,
+        "wasted_tokens": 68613,
+        "duplicate_writes": 0,
+        "avg_steps": 5.0,
+        "false_halts": 0
+      },
+      "canonical_budget_guard": {
+        "workflows": 10,
+        "wasted_tokens": 19388,
+        "duplicate_writes": 0,
+        "avg_steps": 3.0,
+        "false_halts": 0
+      }
+    },
+    {
+      "cohort": "write_retry_storm",
+      "naive_max_steps": {
+        "workflows": 8,
+        "wasted_tokens": 938503,
+        "duplicate_writes": 184,
+        "avg_steps": 25.0,
+        "false_halts": 0
+      },
+      "exact_hash_guard": {
+        "workflows": 8,
+        "wasted_tokens": 52793,
+        "duplicate_writes": 24,
+        "avg_steps": 5.0,
+        "false_halts": 0
+      },
+      "canonical_budget_guard": {
+        "workflows": 8,
+        "wasted_tokens": 0,
+        "duplicate_writes": 0,
+        "avg_steps": 2.0,
+        "false_halts": 0
+      }
+    }
+  ]
+}

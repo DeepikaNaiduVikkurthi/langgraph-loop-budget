@@ -1,0 +1,42 @@
+{
+  "experiment": "exp1_guard_comparison",
+  "seed": 42,
+  "total_workflows": 40,
+  "naive_max_steps": 25,
+  "max_tokens_per_workflow": 12000,
+  "max_same_canonical_intent": 2,
+  "canonical_vs_naive_tokens_saved": 3462125,
+  "canonical_vs_naive_tokens_saved_pct": 94.47,
+  "guards": {
+    "naive_max_steps": {
+      "total_tokens": 3664851,
+      "wasted_tokens": 3499793,
+      "wasted_token_pct": 95.5,
+      "total_cost_usd": 40.7121,
+      "duplicate_writes": 184,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "false_halts": 0
+    },
+    "exact_hash_guard": {
+      "total_tokens": 304744,
+      "wasted_tokens": 139686,
+      "wasted_token_pct": 45.84,
+      "total_cost_usd": 3.9569,
+      "duplicate_writes": 24,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "false_halts": 0
+    },
+    "canonical_budget_guard": {
+      "total_tokens": 202726,
+      "wasted_tokens": 37668,
+      "wasted_token_pct": 18.58,
+      "total_cost_usd": 2.6926,
+      "duplicate_writes": 0,
+      "clean_completed": 12,
+      "clean_total": 12,
+      "false_halts": 0
+    }
+  }
+}
