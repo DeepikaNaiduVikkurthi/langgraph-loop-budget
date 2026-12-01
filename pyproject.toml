@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-loop-budget"
+version = "1.0.0"
+description = "Canonical state-fingerprint cycle detection, token-cost circuit breakers, and write-idempotency locks for stateful LLM agent graphs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+  {name = "Deepika Naidu Vikkurthi", email = "deepika.naiduv@mycvcareer.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pyyaml>=6.0"]
+langgraph = ["langgraph>=0.2.0", "langchain-core>=0.3.0"]
+ui = ["streamlit>=1.35.0"]
+viz = ["matplotlib>=3.8.0", "pillow>=10.0.0"]
+
+[project.scripts]
+langgraph-loop-budget = "langgraph_loop_budget.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

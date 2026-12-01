@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "suite": {
+    "clean_linear_count": 12,
+    "exact_cycle_count": 10,
+    "semantic_drift_count": 10,
+    "write_retry_count": 8
+  },
+  "limits": {
+    "naive_max_steps": 25,
+    "max_tokens_per_workflow": 12000,
+    "max_same_exact_hash": 2,
+    "max_same_canonical_intent": 2,
+    "max_non_idempotent_repeats": 0
+  },
+  "pricing": {
+    "input_usd_per_1k": 0.01,
+    "output_usd_per_1k": 0.03
+  }
+}
