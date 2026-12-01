@@ -1,0 +1,116 @@
+{
+  "metrics": {
+    "tests_total": 73,
+    "coverage_line_pct": 99.61,
+    "total_workflows": 40,
+    "naive_total_tokens": 3664851,
+    "naive_wasted_tokens": 3499793,
+    "naive_wasted_pct": 95.5,
+    "naive_cost_usd": 40.71,
+    "naive_dup_writes": 184,
+    "exact_wasted_tokens": 139686,
+    "exact_wasted_pct": 45.84,
+    "exact_dup_writes": 24,
+    "canonical_total_tokens": 202726,
+    "canonical_wasted_tokens": 37668,
+    "canonical_wasted_pct": 18.58,
+    "canonical_cost_usd": 2.69,
+    "canonical_saved_tokens": 3462125,
+    "canonical_saved_pct": 94.47,
+    "cap1_false_halts": 3,
+    "cap1_clean_completed": 9,
+    "cap4_wasted_tokens": 133051,
+    "cap40k_exact_wasted_tokens": 664955,
+    "cap40k_exact_dup_writes": 88,
+    "cap8k_canonical_false_halts": 3,
+    "sem_drift_exact_wasted": 68613,
+    "sem_drift_canon_wasted": 19388
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "total_workflows": [
+      "{} workflows"
+    ],
+    "naive_total_tokens": [
+      "{} total tokens"
+    ],
+    "naive_wasted_tokens": [
+      "{} wasted tokens under naive"
+    ],
+    "naive_wasted_pct": [
+      "{}% wasted tokens"
+    ],
+    "naive_cost_usd": [
+      "${} under naive"
+    ],
+    "naive_dup_writes": [
+      "{} duplicate non-idempotent writes"
+    ],
+    "exact_wasted_tokens": [
+      "{} wasted tokens under exact-hash"
+    ],
+    "exact_wasted_pct": [
+      "{}% exact-hash waste"
+    ],
+    "exact_dup_writes": [
+      "{} leaked duplicate writes"
+    ],
+    "canonical_total_tokens": [
+      "{} canonical tokens"
+    ],
+    "canonical_wasted_tokens": [
+      "{} residual wasted tokens"
+    ],
+    "canonical_wasted_pct": [
+      "{}% residual waste"
+    ],
+    "canonical_cost_usd": [
+      "${} with canonical"
+    ],
+    "canonical_saved_tokens": [
+      "saves {} tokens"
+    ],
+    "canonical_saved_pct": [
+      "{}% token reduction"
+    ],
+    "cap1_false_halts": [
+      "{} false halts at max_intent=1"
+    ],
+    "cap1_clean_completed": [
+      "{}/12 clean workflows"
+    ],
+    "cap4_wasted_tokens": [
+      "{} wasted tokens at max_intent=4"
+    ],
+    "cap40k_exact_wasted_tokens": [
+      "{} wasted tokens at 40k ceiling"
+    ],
+    "cap40k_exact_dup_writes": [
+      "{} duplicate writes at 40k ceiling"
+    ],
+    "cap8k_canonical_false_halts": [
+      "{} clean workflows truncated at 8k"
+    ],
+    "sem_drift_exact_wasted": [
+      "{} semantic-drift tokens under exact-hash"
+    ],
+    "sem_drift_canon_wasted": [
+      "{} semantic-drift tokens under canonical"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-canonical-intent-fingerprinting-over-max-steps.md",
+    "docs/adr/ADR-002-pre-call-token-circuit-breaker-and-usd-pricing.md",
+    "docs/adr/ADR-003-boring-stdlib-state-machine-and-optional-langgraph-adapters.md",
+    "docs/adr/ADR-004-tool-effect-classes-and-write-idempotency-locks.md",
+    "docs/adr/ADR-005-offline-replay-boundary.md"
+  ],
+  "note": "Every value is produced by running the test suite and deterministic experiments."
+}
